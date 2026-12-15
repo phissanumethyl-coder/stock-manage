@@ -46,8 +46,10 @@
   ".xmas-santa .hand.r{right:3px;transform:scaleX(-1)}",
   "body.xmas-peek .xmas-santa .hand{opacity:1;bottom:13px}",
 
-  ".xmas-countdown{display:table;margin:10px auto 0;padding:6px 14px;border-radius:999px;background:rgba(200,16,46,.08);color:#a50d26;font-size:13px;text-align:center}",
-  ".xmas-countdown b{font-weight:600;color:#c8102e}",
+  "body.xmas .login-logo p.xmas-greet{font-weight:800;letter-spacing:.3px;background-image:linear-gradient(100deg,#c8102e 0%,#e23b43 18%,#ffffff 34%,#f2d27a 50%,#ffffff 66%,#2e9c54 82%,#1f7a3a 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:xmas-shine 5s linear infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}",
+  "@keyframes xmas-shine{to{background-position:220% center}}",
+  "body.xmas .login-logo p.xmas-greet .flake{display:inline-block;-webkit-text-fill-color:#c8102e;color:#c8102e;animation:xmas-spin 4s linear infinite}",
+  "@keyframes xmas-spin{to{transform:rotate(360deg)}}",
 
   ".xmas-lights{position:absolute;top:-8px;left:22px;right:22px;height:20px;display:flex;justify-content:space-between;cursor:pointer;z-index:2}",
   ".xmas-lights::before{content:'';position:absolute;top:2px;left:-6px;right:-6px;height:2px;background:#2e4d2e;border-radius:2px}",
@@ -98,7 +100,10 @@
 
   /* ---------------- ข้อความต้อนรับ ---------------- */
   var greet = $('.login-logo p');
-  if (greet) greet.textContent = 'Merry Christmas & Happy New Year';
+  if (greet) {
+    greet.classList.add('xmas-greet');
+    greet.innerHTML = '<span class="flake">❄</span> Merry Christmas &amp; Happy New Year <span class="flake" style="animation-direction:reverse">❄</span>';
+  }
 
   /* ---------------- 1) ซานต้าปิดตาตอนพิมพ์รหัสผ่าน ---------------- */
   if (emblem) {
@@ -112,26 +117,6 @@
     pw.addEventListener('focus', function () { document.body.classList.add('xmas-peek'); });
     pw.addEventListener('blur', function () { document.body.classList.remove('xmas-peek'); });
   }
-
-  /* ---------------- 2) นับถอยหลัง ---------------- */
-  var cd = document.createElement('div');
-  cd.className = 'xmas-countdown';
-  var status = $('#loginStockStatus');
-  if (status) status.insertAdjacentElement('afterend', cd);
-  else if (card) card.prepend(cd);
-  function tick() {
-    var n = new Date(), y = n.getFullYear(), m = n.getMonth(), d = n.getDate();
-    if (m === 0) { cd.textContent = d === 1 ? 'Happy New Year ' + y + '!' : 'สวัสดีปีใหม่ ' + y; return; }
-    if (m === 11 && d === 25) { cd.textContent = 'Merry Christmas!'; return; }
-    var isXmas = m === 11 && d < 25;
-    var target = isXmas ? new Date(y, 11, 25) : new Date(y + 1, 0, 1);
-    var label = isXmas ? 'ถึงคริสต์มาส' : 'ถึงปีใหม่ ' + (y + 1);
-    var s = Math.max(0, Math.floor((target - n) / 1000));
-    var dd = Math.floor(s / 86400), hh = Math.floor((s % 86400) / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
-    cd.innerHTML = 'อีก <b>' + dd + '</b> วัน <b>' + hh + '</b> ชม. <b>' + mm + '</b> นาที <b>' + ss + '</b> วิ ' + label;
-  }
-  tick();
-  setInterval(tick, 1000);
 
   /* ---------------- canvas: หิมะ + ประกาย + พลุกระดาษ + หิมะขอบปุ่ม ---------------- */
   var cv = document.createElement('canvas');
